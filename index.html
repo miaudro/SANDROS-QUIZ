@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Quiz über Sandro 🐱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f, #a1c4fd);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    width: 94%;
+    max-width: 500px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    text-align: center;
+    position: relative;
+}
+
+.container::before {
+    content: "🐱 😺 🐾 😸 😹 🐱 😺 🐾 😸 😹";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    font-size: 1.4em;
+}
+
+img {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.2em;
+}
+
+.question {
+    font-size: 1.6em;
+    margin: 25px 0;
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    margin: 12px 0;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #ff6f91;
+    color: white;
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #ff4f7b;
+}
+
+.feedback {
+    font-size: 1.4em;
+    margin-top: 20px;
+    animation: pop 0.5s ease;
+}
+
+#noBtn {
+    position: relative;
+}
+
+@keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+    <img src="https://cataas.com/cat/says/Quiz%20ueber%20Sandro">
+    <h1>Quiz über Sandro 🐱</h1>
+    <p>Bist du bereit? 😌</p>
+    <button onclick="q1()">Start</button>
+</div>
+
+<script>
+const app = document.getElementById("app");
+
+function showResult(text, nextFn) {
+    app.innerHTML += `<div class="feedback">${text}</div>`;
+    setTimeout(nextFn, 5000);
+}
+
+function q1() {
+    app.innerHTML = `
+        <img src="https://cataas.com/cat/says/Autos">
+        <div class="question">Welche Automarke passt besser zu mir?</div>
+        <button onclick="showResult('Falsch 😌 +1 free head', q2)">Mercedes</button>
+        <button onclick="showResult('Richtig, brav gemacht 😌🐱', q2)">BMW</button>
+        <button onclick="showResult('Falsch 😌 +1 free head', q2)">Audi</button>
+    `;
+}
+
+function q2() {
+    app.innerHTML = `
+        <img src="https://cataas.com/cat/says/BMW">
+        <div class="question">Welches BMW Modell fahre ich?</div>
+        <button onclick="showResult('Falsch 😌 +1 free head', q3)">F30</button>
+        <button onclick="showResult('Falsch 😌 +1 free head', q3)">F31</button>
+        <button onclick="showResult('Falsch 😌 +1 free head', q3)">F32</button>
+        <button onclick="showResult('Richtig, brav gemacht 😌🐱', q3)">F36</button>
+    `;
+}
+
+function q3() {
+    app.innerHTML = `
+        <img src="https://cataas.com/cat/says/Nachname">
+        <div class="question">Wie schreibt man meinen Nachnamen richtig?</div>
+        <button onclick="showResult('Falsch 😌 +1 free head', q4)">de Crienis</button>
+        <button onclick="showResult('Falsch 😌 +1 free head', q4)">de Crinnis</button>
+        <button onclick="showResult('Richtig, brav gemacht 😌🐱', q4)">de Crinis</button>
+    `;
+}
+
+function q4() {
+    app.innerHTML = `
+        <img src="https://cataas.com/cat/says/Kollegen">
+        <div class="question">Wer ist mein Lieblingskollege in der Arbeit?</div>
+        <button onclick="showResult('Richtig, brav gemacht 😌🐱', q5)">Tim</button>
+        <button onclick="showResult('Falsch 😌 +1 free head', q5)">Marco</button>
+        <button onclick="showResult('Falsch 😌 +1 free head', q5)">Patrik</button>
+    `;
+}
+
+function q5() {
+    app.innerHTML = `
+        <img src="https://cataas.com/cat/says/Finale">
+        <div class="question">Willst du mein Valentinstagsdate sein?</div>
+        <button onclick="yes()">Ja</button>
+        <button id="noBtn" onmouseover="moveNo()">Nein</button>
+    `;
+}
+
+function moveNo() {
+    const b = document.getElementById("noBtn");
+    b.style.transform =
+        `translate(${Math.random()*240-120}px, ${Math.random()*240-120}px)`;
+}
+
+function yes() {
+    document.body.innerHTML = `
+        <div style="
+            position:fixed;
+            inset:0;
+            background:black;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        ">
+            <img 
+              src="https://media1.tenor.com/m/6oVpxIFwAAoAAAAC/cat-kiss.gif"
+              style="max-width:100%; max-height:100%;"
+            >
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
